@@ -83,7 +83,7 @@ class OpenApiContractIntegrationTest {
     private JsonMapper jsonMapper;
 
     @Test
-    void swaggerUi_shouldServeTheConfiguredPatchedWebJar() throws Exception {
+    void swaggerUi_shouldServeTheWebJarManagedBySpringdoc() throws Exception {
         // Arrange, act, and assert
         mvc.perform(get("/swagger-ui/index.html"))
                 .andExpect(status().isOk());

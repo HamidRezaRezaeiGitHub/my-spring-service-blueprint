@@ -37,7 +37,7 @@ jobs:
         run: |
           dependency_check_args=(
             -B
-            org.owasp:dependency-check-maven:13.0.0:check
+            org.owasp:dependency-check-maven:13.1.0:check
             -DfailBuildOnCVSS=8
             -DskipTestScope=false
             -DassemblyAnalyzerEnabled=false

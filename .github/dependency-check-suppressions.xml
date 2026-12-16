@@ -3,41 +3,40 @@
               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
               xsi:schemaLocation="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.4.xsd
                                   https://dependency-check.github.io/DependencyCheck/dependency-suppression.1.4.xsd">
-    <suppress>
+    <suppress until="2027-01-31Z">
         <notes><![CDATA[
-        CVE-2026-53914 affects org.jetbrains.kotlin:kotlin-gradle-plugin build-cache
-        deserialization before 2.4.20-Beta1. Dependency-Check incorrectly maps the
-        product-wide Kotlin CPE to unrelated Kotlin runtime artifacts.
-        Reviewed advisory: https://github.com/advisories/GHSA-r937-wjx7-w2jp
+        Testcontainers uses docker-java-transport-zerodep 3.7.1 in test scope.
+        Its ApacheDockerHttpClientImpl uses the classic HTTP client. The advisory
+        affects only the async transport. Recheck when docker-java is upgraded.
+        https://github.com/advisories/GHSA-72q8-9rgw-5g6j
         ]]></notes>
-        <packageUrl regex="true">^pkg:maven/org\.jetbrains\.kotlin/kotlin-(?:reflect|stdlib(?:-common|-jdk7|-jdk8)?)@.*$</packageUrl>
-        <vulnerabilityName>CVE-2026-53914</vulnerabilityName>
+        <filePath regex="true">.*/docker-java-transport-zerodep-3\.7\.1\.jar/META-INF/maven/org\.apache\.httpcomponents\.client5/httpclient5/pom\.xml$</filePath>
+        <cve>CVE-2026-71290</cve>
     </suppress>
-    <suppress>
+    <suppress until="2027-01-31Z">
         <notes><![CDATA[
-        CVE-2020-29582 affects org.jetbrains.kotlin:kotlin-stdlib through 1.4.20.
-        Dependency-Check incorrectly maps it to kotlin-stdlib-common 1.9.10.
-        Reviewed advisory: https://github.com/advisories/GHSA-cqj8-47ch-rvvq
+        Swagger UI 5.36.0 swagger-ui-bundle.js bundles DOMPurify 3.4.17.
+        Both advisories require SAFE_FOR_TEMPLATES and a later template
+        compilation step. Swagger UI leaves that setting disabled. The
+        SwaggerUiSanitizerTest checks the shipped bundles.
+        https://github.com/cure53/DOMPurify/security/advisories/GHSA-hrxw-jjj6-2g2j
+        https://github.com/cure53/DOMPurify/security/advisories/GHSA-qm7q-q8h9-jg8q
         ]]></notes>
-        <packageUrl>pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-common@1.9.10</packageUrl>
-        <vulnerabilityName>CVE-2020-29582</vulnerabilityName>
+        <sha1>876a5855e43d8295e7276e984cfafb03aa73b11a</sha1>
+        <cve>CVE-2026-144292</cve>
+        <cve>CVE-2026-140391</cve>
     </suppress>
-    <suppress>
+    <suppress until="2027-01-31Z">
         <notes><![CDATA[
-        These CVEs affect Android SDK native image parsing and dexdump, not the
-        test-scoped Maven repackage of Android's org.json implementation.
+        Swagger UI 5.36.0 swagger-ui-es-bundle.js bundles DOMPurify 3.4.17.
+        Both advisories require SAFE_FOR_TEMPLATES and a later template
+        compilation step. Swagger UI leaves that setting disabled. The
+        SwaggerUiSanitizerTest checks the shipped bundles.
+        https://github.com/cure53/DOMPurify/security/advisories/GHSA-hrxw-jjj6-2g2j
+        https://github.com/cure53/DOMPurify/security/advisories/GHSA-qm7q-q8h9-jg8q
         ]]></notes>
-        <packageUrl>pkg:maven/com.vaadin.external.google/android-json@0.0.20131108.vaadin1</packageUrl>
-        <vulnerabilityName>CVE-2008-0986</vulnerabilityName>
-        <vulnerabilityName>CVE-2011-1001</vulnerabilityName>
-    </suppress>
-    <suppress>
-        <notes><![CDATA[
-        CVE-2026-66299 exists only in Tomcat's deployable WebSocket chat example.
-        The embedded Maven artifacts do not contain that example application.
-        Apache advisory: https://tomcat.apache.org/security-11.html#Fixed_in_Apache_Tomcat_11.0.25
-        ]]></notes>
-        <packageUrl regex="true">^pkg:maven/org\.apache\.tomcat\.embed/tomcat-embed-(?:core|websocket)@.*$</packageUrl>
-        <vulnerabilityName>CVE-2026-66299</vulnerabilityName>
+        <sha1>0b67bb07a5b1bac6bb64447e2b305dc10f1a6279</sha1>
+        <cve>CVE-2026-144292</cve>
+        <cve>CVE-2026-140391</cve>
     </suppress>
 </suppressions>

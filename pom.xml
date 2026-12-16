@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.1</version>
+		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.example.application</groupId>
@@ -28,21 +28,19 @@
 	</scm>
 	<properties>
 		<java.version>25</java.version>
-		<archunit.version>1.5.0</archunit.version>
-		<firebase-admin.version>9.10.0</firebase-admin.version>
-		<google-cloud-storage.version>2.72.0</google-cloud-storage.version>
-		<!-- Security patch releases newer than the versions currently managed by Spring Boot 4.1.0. -->
-		<httpclient5.version>5.6.4</httpclient5.version>
-		<httpcore5.version>5.4.3</httpcore5.version>
-		<jackson-2-bom.version>2.21.6</jackson-2-bom.version>
-		<log4j2.version>2.25.5</log4j2.version>
-		<netty.version>4.2.17.Final</netty.version>
-		<postgresql.version>42.7.13</postgresql.version>
-		<tomcat.version>11.0.24</tomcat.version>
-		<spring-ai.version>2.0.1</spring-ai.version>
-		<springdoc.version>3.1.0</springdoc.version>
-		<swagger-core.version>2.2.54</swagger-core.version>
-		<swagger-ui.version>5.32.13</swagger-ui.version>
+		<archunit.version>1.5.1</archunit.version>
+		<firebase-admin.version>9.12.0</firebase-admin.version>
+		<google-cloud-storage.version>2.81.0</google-cloud-storage.version>
+		<!-- Keep related modules aligned when using stable releases newer than the Spring Boot BOM. -->
+		<flyway.version>13.14.0</flyway.version>
+		<httpclient5.version>5.6.6</httpclient5.version>
+		<jackson-2-bom.version>2.23.1</jackson-2-bom.version>
+		<kotlin.version>2.5.0</kotlin.version>
+		<netty.version>4.2.22.Final</netty.version>
+		<postgresql.version>42.7.15</postgresql.version>
+		<tomcat.version>11.0.30</tomcat.version>
+		<spring-ai.version>2.1.0</spring-ai.version>
+		<springdoc.version>3.3.0</springdoc.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -76,15 +74,31 @@
 		<dependency>
 			<groupId>org.springframework.ai</groupId>
 			<artifactId>spring-ai-starter-mcp-server-webmvc</artifactId>
+			<exclusions>
+				<!-- Springdoc supplies the Swagger 3 annotations. -->
+				<exclusion>
+					<groupId>io.swagger.core.v3</groupId>
+					<artifactId>swagger-annotations-jakarta</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.ai</groupId>
 			<artifactId>spring-ai-starter-model-openai</artifactId>
 			<exclusions>
-				<!-- openai-java-core contributes the non-Jakarta artifact with duplicate, older annotation classes. -->
+				<!-- Springdoc supplies the Swagger 3 annotations. Exclude both legacy copies. -->
 				<exclusion>
 					<groupId>io.swagger.core.v3</groupId>
 					<artifactId>swagger-annotations</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>io.swagger.core.v3</groupId>
+					<artifactId>swagger-annotations-jakarta</artifactId>
+				</exclusion>
+				<!-- The modern JVM stdlib supplies the runtime classes. -->
+				<exclusion>
+					<groupId>org.jetbrains.kotlin</groupId>
+					<artifactId>kotlin-stdlib-common</artifactId>
 				</exclusion>
 			</exclusions>
 		</dependency>
@@ -92,18 +106,6 @@
 			<groupId>org.springdoc</groupId>
 			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
 			<version>${springdoc.version}</version>
-		</dependency>
-		<!-- Springdoc 3.1.0 manages 5.32.11; 5.32.13 bundles patched DOMPurify 3.4.13. -->
-		<dependency>
-			<groupId>org.webjars</groupId>
-			<artifactId>swagger-ui</artifactId>
-			<version>${swagger-ui.version}</version>
-		</dependency>
-		<!-- Keep annotations aligned with springdoc; Spring AI otherwise manages an older binary-incompatible version. -->
-		<dependency>
-			<groupId>io.swagger.core.v3</groupId>
-			<artifactId>swagger-annotations-jakarta</artifactId>
-			<version>${swagger-core.version}</version>
 		</dependency>
 		<!-- Optional provider adapters are inactive unless explicitly configured. -->
 		<dependency>
